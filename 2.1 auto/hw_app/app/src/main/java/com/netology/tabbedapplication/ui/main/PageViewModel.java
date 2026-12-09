@@ -1,20 +1,18 @@
 package com.netology.tabbedapplication.ui.main;
 
-import androidx.arch.core.util.Function;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 
 public class PageViewModel extends ViewModel {
 
-    private MutableLiveData<Integer> mIndex = new MutableLiveData<>();
-    private LiveData<String> mText = Transformations.map(mIndex, new Function<Integer, String>() {
-        @Override
-        public String apply(Integer input) {
-            return "Page: " + input;
-        }
-    });
+    private final MutableLiveData<Integer> mIndex = new MutableLiveData<>();
+    private final MediatorLiveData<String> mText = new MediatorLiveData<>();
+
+    public PageViewModel() {
+        mText.addSource(mIndex, input -> mText.setValue("Page: " + input));
+    }
 
     public void setIndex(int index) {
         mIndex.setValue(index);
